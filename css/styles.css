@@ -1,0 +1,184 @@
+/* ================= HERO ================= */
+
+.hero-section {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(4px);
+  background: rgba(0,0,0,0.45);
+  z-index: -1;
+}
+
+.custom-curve {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 140px;
+  background: #fff;
+  border-radius: 60% 60% 0 0;
+  z-index: 10;
+  box-shadow: 0 -15px 35px rgba(0,0,0,0.15);
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffffff, #e4e4e4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  opacity: 0.9;
+  font-size: 1.2rem;
+}
+
+.play-btn {
+  width: 60px;
+  height: 60px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  color: #000;
+  box-shadow: 0 8px 20px rgba(255,255,255,0.4);
+  transition: 0.3s;
+}
+.play-btn:hover {
+  transform: scale(1.12);
+}
+
+/* Fade */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s forwards ease-out;
+}
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ABOUT */
+
+.about-img-wrapper {
+  overflow: hidden;
+  border-radius: 20px;
+}
+.about-img {
+  width: 60%;
+  filter: brightness(0.95);
+}
+.about-list {
+  list-style: none;
+  padding: 0;
+}
+.about-list li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.about-list li i {
+  color: #ff5100;
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+/* SERVICES */
+
+.service-box {
+  padding: 40px 25px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+  transition: all 0.4s ease;
+}
+
+.service-box:hover {
+  transform: translateY(-12px) scale(1.03);
+}
+
+.icon-wrapper {
+  width: 85px;
+  height: 85px;
+  margin: auto;
+  background: linear-gradient(145deg, #000, #444);
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 35px;
+  transition: 0.4s ease;
+}
+
+.service-box:hover .icon-wrapper {
+  background: linear-gradient(145deg, #ff5100, #ff0000);
+  transform: scale(1.15) rotate(8deg);
+}
+
+/* CLIENTS */
+
+.client-box {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  height: 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s ease;
+}
+
+.client-logo {
+  width: 100%;
+  max-width: 120px;
+  opacity: 0.85;
+  transition: 0.3s ease;
+}
+.client-box:hover .client-logo {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* FOOTER */
+
+.social-icon:hover {
+  color: #ff6f3c;
+  transform: scale(1.2);
+}
+
+/* RESPONSIVE FIXES */
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.7rem;
+  }
+  .hero-section {
+    height: 85vh;
+  }
+  .about-img {
+    width: 80%;
+  }
+}
